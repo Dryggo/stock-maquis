@@ -1,0 +1,113 @@
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff8ee;
+    min-height: 100vh;
+}
+nav {
+    background-color: #191970;
+    padding: 10px;
+    top: 0;
+    width: 100%;
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+}
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 20px;
+    border-radius: 5px;
+    font:
+        100% Arial,
+        sans-serif;
+}
+nav a:hover {
+    background-color: #fff;
+    color: #191970;
+}
+main {
+    flex: 1;
+    padding: 20px;
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.titre {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background-color: #f2f2f2;
+}
+
+td a {
+    color: #007bff;
+    text-decoration: none;
+}
+td a:hover {
+    text-decoration: underline;
+}
+
+/* la page de détail d'un produit */
+.nom-produit {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.sous-element {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.prix-produit {
+    font-size: 20px;
+    color: #28a745;
+    margin-bottom: 10px;
+}
+.produit-description {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+.stock-produit {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.retour {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background-color: #fff;
+    color: #007bff;
+    text-decoration: none;
+    border-radius: 5px;
+}
+.retour:hover {
+    background-color: #0056b3;
+    color: #fff;
+    text-decoration: underline;
+}
