@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('titre', 'Stock maquis')</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+</head>
+<nav>
+    <a href="{{ route('accueil') }}">Accueil</a>
+    <a href="{{ route('produits.index') }}">Produits</a>
+</nav>
+<main>
+    @yield('contenu')
+</main>
+
+<body>
+
+</body>
+
+</html>
