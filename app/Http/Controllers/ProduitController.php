@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Produit;
 
 class ProduitController extends Controller
 {
@@ -24,7 +25,8 @@ class ProduitController extends Controller
     // pour recuperer toute la liste
     public function index()
     {
-        $produits = $this->tousLesProduits();
+        // $produits = $this->tousLesProduits();
+        $produits = Produit::with('categorie')->get();
 
         return view('produits.index', compact('produits'));
     }
@@ -33,14 +35,15 @@ class ProduitController extends Controller
 
     public function show($id)
     {
-        $produits = $this->tousLesProduits();
+        // $produits = $this->tousLesProduits();
+        $produit = Produit::findOrFail($id);
 
-        $produit = collect($produits)->firstWhere('id', (int)$id);
+        // $produit = collect($produits)->firstWhere('id', (int)$id);
 
 
-        if (!$produit) {
-            abort(404);
-        }
+        // if (!$produit) {
+        //     abort(404);
+        // }
 
         return view('produits.show', compact('produit'));
     }

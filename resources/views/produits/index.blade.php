@@ -4,7 +4,7 @@
 
 @section('contenu')
     <h1 class="titre">Liste des produits</h1>
-    <table border="2">
+    {{-- <table border="2">
         <thead>
             <tr>
                 <th>#</th>
@@ -29,5 +29,29 @@
                 </tr>
             @endforelse
         </tbody>
-    </table>
+    </table> --}}
+    <div class="carousel">
+        @forelse ($produits as $produit)
+            <article class="carte-produit">
+                <img src="{{ asset('assets/images/casque.png') }}" alt="image du produit">
+                <div class="infos">
+                    <h3><a class="lien-carte"
+                            href="{{ route('produits.show', ['id' => $produit['id']]) }}">{{ $produit['nom'] }}
+                        </a>
+                    </h3>
+                    <div class="prix-stock">
+                        <p class="prix"> {{ $produit['prix'] }} FCFA</p>
+                        @if ($produit['stock'] > 0)
+                            <p>{{ $produit['stock'] }}</p>
+                        @else
+                            <p class="rupture">En rupture</p>
+                        @endif
+                    </div>
+                    <button class="btn-panier">Ajouter au panier</button>
+                </div>
+            </article>
+        @empty
+            <p>Aucun produit disponible</p>
+        @endforelse
+    </div>
 @endsection
