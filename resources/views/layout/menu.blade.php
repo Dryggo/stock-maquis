@@ -10,6 +10,7 @@
 <nav>
     <a href="{{ route('accueil') }}">Accueil</a>
     <a href="{{ route('produits.index') }}">Produits</a>
+    <a href="{{ route('categories.index') }}">Catégories</a>
 </nav>
 <main>
     @yield('contenu')
