@@ -7,7 +7,9 @@
 
     <div class="sous-element">
         <p class="prix">Prix: {{ $produit['prix'] }} FCFA </p>
-        <p class="description">Description : {{ $produit['description'] }}</p>
+        @if ($produit['description'])
+            <p class="description">Description : {{ $produit['description'] }}</p>
+        @endif
 
         @if ($produit['stock'] > 0)
             <p class="stock">Prix: {{ $produit['stock'] }} Kg </p>
