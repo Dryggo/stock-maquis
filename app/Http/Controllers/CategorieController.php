@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CategorieRequest;
 use Illuminate\Http\Request;
 use App\Models\Categorie;
 use Illuminate\Validation\Rule;
@@ -28,17 +29,10 @@ class CategorieController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CategorieRequest $request)
     {
-        $valideted = $request->validate(
-            ['nom' => 'required|string|max:100|unique:categories,nom'],
-            [
-                'nom.required' => 'Nom obligatoire',
-                'nom.max' => 'Le nom ne doit pas dépasser 100 caractères.',
-                'nom.unique' => 'Cette catégorie existe déjà.'
-            ]
-        );
-        Categorie::create($valideted);
+
+        Categorie::create($request->validated());
         return redirect()->route('categories.index')->with('succes', 'catégorie ajoutée');
     }
 
@@ -62,18 +56,11 @@ class CategorieController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Categorie $categorie)
+    public function update(CategorieRequest $request, Categorie $categorie)
     {
-        $valideted = $request->validate(
-            ['nom' => ['required', 'string', 'max:100', Rule::unique('categories', 'nom')->ignore($categorie->id)]],
-            [
-                'nom.required' => 'Nom obligatoire',
-                'nom.max' => 'Le nom ne doit pas dépasser 100 caractères.',
-                'nom.unique' => 'Cette catégorie existe déjà.'
-            ]
-        );
 
-        $categorie->update($valideted);
+
+        $categorie->update($request->validated());
 
         return redirect()->route('categories.index')->with('succes', 'catégorie modifiée');
     }

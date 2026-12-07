@@ -13,6 +13,17 @@
     <a href="{{ route('categories.index') }}">Catégories</a>
 </nav>
 <main>
+    @if (session('succes'))
+    <div class="alert alert-succes">
+        {{ session('succes') }}
+    </div>
+
+    @endif
+    @if (session('erreur'))
+    <div class="alert alert-erreur">
+        {{ session('erreur') }}
+    </div>
+    @endif
     @yield('contenu')
 </main>
 

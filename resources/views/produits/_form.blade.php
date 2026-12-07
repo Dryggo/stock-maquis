@@ -5,7 +5,7 @@
 
 </div>
 @error('nom')
-    <p class="erreur">{{ $message }}</p>
+<p class="erreur">{{ $message }}</p>
 @enderror
 
 
@@ -16,7 +16,7 @@
 
 </div>
 @error('prix')
-    <p class="erreur">{{ $message }}</p>
+<p class="erreur">{{ $message }}</p>
 @enderror
 
 
@@ -26,18 +26,17 @@
 
     <select name="categorie_id" id="categorie_id">
         @forelse ($categories as $categorie)
-            <option value="{{ $categorie->id }}" @selected(old('categorie_id', $produit->categorie_id ?? null) == $categorie->id)>
-                {{ $categorie->nom }}
-            </option>
+        <option value="{{ $categorie->id }}" @selected(old('categorie_id', $produit->categorie_id ?? null) == $categorie->id)>
+            {{ $categorie->nom }}
+        </option>
         @empty
-            <a href="{{ route('categories.create') }}" class="btn-ajouter"></a>
+        <a href="{{ route('categories.create') }}" class="btn-ajouter"></a>
         @endforelse
-        <option value="41">Tous</option>
     </select>
 
 </div>
 @error('categorie_id')
-    <p class="erreur">{{ $message }} </p>
+<p class="erreur">{{ $message }} </p>
 @enderror
 
 {{-- le stock actuelle --}}
@@ -47,7 +46,7 @@
 
 </div>
 @error('stock')
-    <p class="erreur">{{ $message }}</p>
+<p class="erreur">{{ $message }}</p>
 @enderror
 {{-- le stock d'alerte --}}
 <div class="champ">
@@ -57,7 +56,7 @@
 
 </div>
 @error('stock_alerte')
-    <p class="erreur">{{ $message }}</p>
+<p class="erreur">{{ $message }}</p>
 @enderror
 {{-- Description --}}
 <div class="champ">
