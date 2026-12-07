@@ -285,3 +285,30 @@ td a:hover {
     color: #721c24;
     border-left: 5px solid #f5c6cb;
 }
+.btn-deconnexion {
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    padding: 8px 12px;
+    /* background-color: #191970; */
+    color: red;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn-deconnexion:hover {
+    background-color: rgb(241, 111, 111);
+    color: #fff;
+}
+
+.nom-user {
+    /* position: absolute; */
+    border: 1px solid #97d6fa;
+    border-radius: 8px;
+    margin-left: 50px;
+    padding: 5px 12px;
+    top: 10px;
+    right: 100px;
+    color: #fff;
+    font-weight: bold;
+}
